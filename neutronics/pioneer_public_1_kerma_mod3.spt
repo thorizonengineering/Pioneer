@@ -1,0 +1,208 @@
+set title "PIONEER-PUBLIC-1"
+set seed 1789051232986
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Materials
+mat 64NaCl_36PuCl3_ClNat_Public  -3.3346 tmp 823.15 rgb 255 153 153
+   Na-23.06c 2.352941e-01
+   Cl-35.06c 4.791971e-01
+   Cl-37.06c 1.531559e-01
+  Pu-238.06c 3.198556e-03
+  Pu-239.06c 7.140025e-02
+  Pu-240.06c 3.607980e-02
+  Pu-241.06c 9.475958e-03
+  Pu-242.06c 9.961000e-03
+  Am-241.06c 2.237379e-03
+
+mat Inconel625_823k              -8.44   tmp 823.15 rgb 255 255 0
+   Cr-50.06c 1.075371E-02
+   Cr-52.06c 2.073746E-01
+   Cr-53.06c 2.351461E-02
+   Cr-54.06c 5.853285E-03
+   Fe-54.06c 1.566175E-03
+   Fe-56.06c 2.458559E-02
+   Fe-57.06c 5.677886E-04
+   Fe-58.06c 7.556224E-05
+   Ni-58.06c 4.398034E-01
+   Ni-60.06c 1.694115E-01
+   Ni-61.06c 7.364200E-03
+   Ni-62.06c 2.348029E-02
+   Ni-64.06c 5.979738E-03
+   Nb-93.06c 2.351519E-02
+   Mo-92.06c 8.333305E-03
+   Mo-94.06c 5.194277E-03
+   Mo-95.06c 8.939772E-03
+   Mo-96.06c 9.366545E-03
+   Mo-97.06c 5.362740E-03
+   Mo-98.06c 1.355004E-02
+  Mo-100.06c 5.407664E-03
+
+mat MagnesiumOxide_823K          -2.86   tmp 823.15 rgb 30 144 255
+   Mg-24.06c 3.949500e-01
+   Mg-25.06c 5.000000e-02
+   Mg-26.06c 5.505000e-02
+    O-16.06c 4.987850e-01
+    O-17.06c 1.900000e-04
+    O-18.06c 1.025000e-03
+
+mat  Na-23 -1 tmp 823.15   Na-23.06c 1
+mat  Cl-35 -1 tmp 823.15   Cl-35.06c 1
+mat  Cl-37 -1 tmp 823.15   Cl-37.06c 1
+mat Pu-238 -1 tmp 823.15  Pu-238.06c 1
+mat Pu-239 -1 tmp 823.15  Pu-239.06c 1
+mat Pu-240 -1 tmp 823.15  Pu-240.06c 1
+mat Pu-241 -1 tmp 823.15  Pu-241.06c 1
+mat Pu-242 -1 tmp 823.15  Pu-242.06c 1
+mat Am-241 -1 tmp 823.15  Am-241.06c 1
+
+mat  Mg-24 -1 tmp 823.15   Mg-24.06c 1
+mat  Mg-25 -1 tmp 823.15   Mg-25.06c 1
+mat  Mg-26 -1 tmp 823.15   Mg-26.06c 1
+mat   O-16 -1 tmp 823.15    O-16.06c 1
+mat   O-17 -1 tmp 823.15    O-17.06c 1
+mat   O-18 -1 tmp 823.15    O-18.06c 1
+
+mat  Cr-50 -1 tmp 823.15   Cr-50.06c 1
+mat  Cr-52 -1 tmp 823.15   Cr-52.06c 1
+mat  Cr-53 -1 tmp 823.15   Cr-53.06c 1
+mat  Cr-54 -1 tmp 823.15   Cr-54.06c 1
+mat  Fe-54 -1 tmp 823.15   Fe-54.06c 1
+mat  Fe-56 -1 tmp 823.15   Fe-56.06c 1
+mat  Fe-57 -1 tmp 823.15   Fe-57.06c 1
+mat  Fe-58 -1 tmp 823.15   Fe-58.06c 1
+mat  Ni-58 -1 tmp 823.15   Ni-58.06c 1
+mat  Ni-60 -1 tmp 823.15   Ni-60.06c 1
+mat  Ni-61 -1 tmp 823.15   Ni-61.06c 1
+mat  Ni-62 -1 tmp 823.15   Ni-62.06c 1
+mat  Ni-64 -1 tmp 823.15   Ni-64.06c 1
+mat  Nb-93 -1 tmp 823.15   Nb-93.06c 1
+mat  Mo-92 -1 tmp 823.15   Mo-92.06c 1
+mat  Mo-94 -1 tmp 823.15   Mo-94.06c 1
+mat  Mo-95 -1 tmp 823.15   Mo-95.06c 1
+mat  Mo-96 -1 tmp 823.15   Mo-96.06c 1
+mat  Mo-97 -1 tmp 823.15   Mo-97.06c 1
+mat  Mo-98 -1 tmp 823.15   Mo-98.06c 1
+mat Mo-100 -1 tmp 823.15  Mo-100.06c 1
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Surfaces
+
+% Cylinder for salt
+surf salt.outer        cyl 0 0   20.0   -30.0   30.0
+% Cylinder for vessel
+surf vessel.outer      cyl 0 0   20.5   -30.5   30.5
+% Cylinder for reflector
+surf reflector.outer   cyl 0 0   50.5   -60.5   60.5
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Cells
+cell salt             0 64NaCl_36PuCl3_ClNat_Public                   -salt.outer
+cell vessel           0 Inconel625_823k               salt.outer      -vessel.outer
+cell reflector        0 MagnesiumOxide_823K           vessel.outer    -reflector.outer
+cell outside.geometry 0 outside                       reflector.outer
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% --- Cross section data library file path:
+set acelib "/azure/serpent/nuclear_data_libraries/JEFF33/xsdata_kerma" "/azure/serpent/nuclear_data_libraries/photon_data/mcplib.xsdata"
+set pdatadir "/azure/serpent/nuclear_data_libraries/photon_data/transport_data/"
+
+
+% --- Boundary condition:
+set bc 1
+
+% --- Options
+set gcu  -1
+set ures 1
+set his 1
+set edepmode 3
+set ngamma 1
+
+
+src initial_fission_source n sm 64NaCl_36PuCl3_ClNat_Public
+                             sr 94239.09c 18
+			     srad 0 20
+			     sz -30 30
+
+
+set pop  100000 2000 50
+set opti 4
+
+set outp 50
+
+% --- Geometry and mesh plots:
+
+plot 1 1000 1000
+plot 3 1000 1000
+
+
+set power 200E3
+
+ene xmas 4 nj18 
+det Fuelspectrum n de xmas dm fiss
+
+det 2D_RZ_fission_power n dr -8 void
+                          dm fiss
+                          dn 4 14 1 27
+                          0 5 10 14 16 18 18.5 19 19.3 19.5 19.6 19.7 19.8 19.9 20.0
+                          0 360
+                          -30 -29.9 -29.8 -29.7 -29.6 -29.5 -29.3 -29 -28.5 -28 -27 -25 -20 -10 10 20 25 27 28 28.5 29 29.3 29.5 29.6 29.7 29.8 29.9 30 
+
+det 2D_RZ_edep    n       dr -80 void
+                          dn 4 28 1 41
+                          0 5 10 14 16 18 18.5 19 19.3 19.5 19.6 19.7 19.8 19.9 20.0 20.5 21. 22 23 24 25 26 27 28 29 30 35 40 50.5
+                          0 360
+                          -60.5 -55 -50 -45 -40 -35 -30.5 -30 -29.9 -29.8 -29.7 -29.6 -29.5 -29.3 -29 -28.5 -28 -27 -25 -20 -10 10 20 25 27 28 28.5 29 29.3 29.5 29.6 29.7 29.8 29.9 30 30.5 35 40 45 50 55 60.5
+
+
+det  Na-23_cap n dr 101  Na-23 dm 64NaCl_36PuCl3_ClNat_Public
+det  Cl-35_cap n dr 101  Cl-35 dm 64NaCl_36PuCl3_ClNat_Public
+det  Cl-37_cap n dr 101  Cl-37 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-238_cap n dr 101 Pu-238 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-239_cap n dr 101 Pu-239 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-240_cap n dr 101 Pu-240 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-241_cap n dr 101 Pu-241 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-242_cap n dr 101 Pu-242 dm 64NaCl_36PuCl3_ClNat_Public
+det Am-241_cap n dr 101 Am-241 dm 64NaCl_36PuCl3_ClNat_Public
+
+det  Mg-24_cap n dr 101  Mg-24 dm MagnesiumOxide_823K
+det  Mg-25_cap n dr 101  Mg-25 dm MagnesiumOxide_823K
+det  Mg-26_cap n dr 101  Mg-26 dm MagnesiumOxide_823K
+det   O-16_cap n dr 101   O-16 dm MagnesiumOxide_823K
+det   O-17_cap n dr 101   O-17 dm MagnesiumOxide_823K
+det   O-18_cap n dr 101   O-18 dm MagnesiumOxide_823K
+
+det  Cr-50_cap n dr 101  Cr-50 dm Inconel625_823k
+det  Cr-52_cap n dr 101  Cr-52 dm Inconel625_823k
+det  Cr-53_cap n dr 101  Cr-53 dm Inconel625_823k
+det  Cr-54_cap n dr 101  Cr-54 dm Inconel625_823k
+det  Fe-54_cap n dr 101  Fe-54 dm Inconel625_823k
+det  Fe-56_cap n dr 101  Fe-56 dm Inconel625_823k
+det  Fe-57_cap n dr 101  Fe-57 dm Inconel625_823k
+det  Fe-58_cap n dr 101  Fe-58 dm Inconel625_823k
+det  Ni-58_cap n dr 101  Ni-58 dm Inconel625_823k
+det  Ni-60_cap n dr 101  Ni-60 dm Inconel625_823k
+det  Ni-61_cap n dr 101  Ni-61 dm Inconel625_823k
+det  Ni-62_cap n dr 101  Ni-62 dm Inconel625_823k
+det  Ni-64_cap n dr 101  Ni-64 dm Inconel625_823k
+det  Nb-93_cap n dr 101  Nb-93 dm Inconel625_823k
+det  Mo-92_cap n dr 101  Mo-92 dm Inconel625_823k
+det  Mo-94_cap n dr 101  Mo-94 dm Inconel625_823k
+det  Mo-95_cap n dr 101  Mo-95 dm Inconel625_823k
+det  Mo-96_cap n dr 101  Mo-96 dm Inconel625_823k
+det  Mo-97_cap n dr 101  Mo-97 dm Inconel625_823k
+det  Mo-98_cap n dr 101  Mo-98 dm Inconel625_823k
+det Mo-100_cap n dr 101 Mo-100 dm Inconel625_823k
+
+
+det Pu-238_fis n dr 18 Pu-238 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-239_fis n dr 18 Pu-239 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-240_fis n dr 18 Pu-240 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-241_fis n dr 18 Pu-241 dm 64NaCl_36PuCl3_ClNat_Public
+det Pu-242_fis n dr 18 Pu-242 dm 64NaCl_36PuCl3_ClNat_Public
+det Am-241_fis n dr 18 Am-241 dm 64NaCl_36PuCl3_ClNat_Public
